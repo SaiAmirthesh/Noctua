@@ -1,0 +1,10 @@
+{"at":"2026-12-18T19:49:36.193+05:30","agent":"orchestrator","message":"run started","runId":"2026-12-18T14-19-36-184Z-a140b908","command":"once","deadline":"2026-12-18T20:49:36.184Z","dryRun":true}
+{"at":"2026-12-18T19:49:36.254+05:30","agent":"orchestrator","message":"cycle started","cycle":1}
+{"at":"2026-12-18T19:49:37.468+05:30","agent":"scout","message":"issue picked","issue":"AaKJYfh98B5cfEfWfz32","rule":"githubactions:S8545"}
+{"at":"2026-12-18T19:49:40.423+05:30","agent":"fixer","message":"branch ready","issue":"AaKJYfh98B5cfEfWfz32","branch":"noctua/githubactions-S8545-7759cb5b"}
+{"at":"2026-12-18T19:49:41.438+05:30","agent":"orchestrator","message":"failed","issue":"AaKJYfh98B5cfEfWfz32","reason":"spawn tirion ENOENT"}
+{"at":"2026-12-18T19:49:41.441+05:30","agent":"scout","message":"issue picked","issue":"AaKJYfh98B5cfEfWfz33","rule":"githubactions:S6505"}
+{"at":"2026-12-18T19:49:42.905+05:30","agent":"fixer","message":"branch ready","issue":"AaKJYfh98B5cfEfWfz33","branch":"noctua/githubactions-S6505-d07f8aa0"}
+{"at":"2026-12-18T19:49:44.007+05:30","agent":"orchestrator","message":"failed","issue":"AaKJYfh98B5cfEfWfz33","reason":"spawn tirion ENOENT"}
+{"at":"2026-12-18T19:49:44.008+05:30","agent":"orchestrator","message":"cycle finished","cycle":1,"picked":21}
+{"at":"2026-12-18T19:49:44.280+05:30","agent":"reporter","message":"report saved","path":"runs\\2026-12-18T14-19-36-184Z-a140b908\\report.html"}

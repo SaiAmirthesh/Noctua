@@ -1,0 +1,10 @@
+2026-12-18T19:49:36.193+05:30 [orchestrator] run started runId=2026-12-18T14-19-36-184Z-a140b908 command=once deadline=2026-12-18T20:49:36.184Z dryRun=true
+2026-12-18T19:49:36.254+05:30 [orchestrator] cycle started cycle=1
+2026-12-18T19:49:37.468+05:30 [scout] issue picked issue=AaKJYfh98B5cfEfWfz32 rule=githubactions:S8545
+2026-12-18T19:49:40.423+05:30 [fixer] branch ready issue=AaKJYfh98B5cfEfWfz32 branch=noctua/githubactions-S8545-7759cb5b
+2026-12-18T19:49:41.438+05:30 [orchestrator] failed issue=AaKJYfh98B5cfEfWfz32 reason=spawn_tirion_ENOENT
+2026-12-18T19:49:41.441+05:30 [scout] issue picked issue=AaKJYfh98B5cfEfWfz33 rule=githubactions:S6505
+2026-12-18T19:49:42.905+05:30 [fixer] branch ready issue=AaKJYfh98B5cfEfWfz33 branch=noctua/githubactions-S6505-d07f8aa0
+2026-12-18T19:49:44.007+05:30 [orchestrator] failed issue=AaKJYfh98B5cfEfWfz33 reason=spawn_tirion_ENOENT
+2026-12-18T19:49:44.008+05:30 [orchestrator] cycle finished cycle=1 picked=21
+2026-12-18T19:49:44.280+05:30 [reporter] report saved path=runs\2026-12-18T14-19-36-184Z-a140b908\report.html

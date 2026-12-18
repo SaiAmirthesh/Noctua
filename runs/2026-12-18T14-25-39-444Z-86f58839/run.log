@@ -1,0 +1,10 @@
+2026-12-18T19:55:39.491+05:30 [orchestrator] run started runId=2026-12-18T14-25-39-444Z-86f58839 command=once deadline=2026-12-18T20:55:39.444Z dryRun=true
+2026-12-18T19:55:39.814+05:30 [orchestrator] cycle started cycle=1
+2026-12-18T19:55:41.101+05:30 [scout] issue picked issue=AaKJYfh98B5cfEfWfz32 rule=githubactions:S8545
+2026-12-18T19:55:42.539+05:30 [fixer] branch ready issue=AaKJYfh98B5cfEfWfz32 branch=noctua/githubactions-S8545-7759cb5b
+2026-12-18T19:55:57.248+05:30 [orchestrator] failed issue=AaKJYfh98B5cfEfWfz32 reason=Tirion_exited_1:_error:_could_not_open_the_instance_registry_at_\\?\C:\Users\SAI\AppData\Local\Tirion\workspaces\noctua-githubactions-s8545-7759cb5b-f5649389e94b49a5f47cd640146f9059\state\.instance_registry.db:_io_error:_disk_I/O_error._This_file_records_which_tirion_processes_have_this_cache_open,_and_starting_without_it_could_let_this_process_migrate_or_reset_shared_data_underneath_an_instance_running_a_different_version._Close_every_other_tirion_for_this_workspace,_then_delete_that_file_to_let_it_be_rebuilt._
+2026-12-18T19:55:57.254+05:30 [scout] issue picked issue=AaKJYfh98B5cfEfWfz33 rule=githubactions:S6505
+2026-12-18T19:55:58.428+05:30 [fixer] branch ready issue=AaKJYfh98B5cfEfWfz33 branch=noctua/githubactions-S6505-d07f8aa0
+2026-12-18T19:56:11.476+05:30 [orchestrator] failed issue=AaKJYfh98B5cfEfWfz33 reason=Tirion_exited_1:_error:_could_not_open_the_instance_registry_at_\\?\C:\Users\SAI\AppData\Local\Tirion\workspaces\noctua-githubactions-s6505-d07f8aa0-d4701bae5a0214e104cfc797488c03b7\cache\.instance_registry.db:_io_error:_disk_I/O_error._This_file_records_which_tirion_processes_have_this_cache_open,_and_starting_without_it_could_let_this_process_migrate_or_reset_shared_data_underneath_an_instance_running_a_different_version._Close_every_other_tirion_for_this_workspace,_then_delete_that_file_to_let_it_be_rebuilt._
+2026-12-18T19:56:11.478+05:30 [orchestrator] cycle finished cycle=1 picked=21
+2026-12-18T19:56:12.119+05:30 [reporter] report saved path=runs\2026-12-18T14-25-39-444Z-86f58839\report.html
