@@ -1,14 +1,14 @@
-# Software Requirements Specification (SRS): NightCrew
+# Software Requirements Specification (SRS): Noctua
 
 Version 1.0 | Date: 18 Dec 2026 | Status: Draft for hackathon build
 
 ## 1. Introduction
 
 ### 1.1 Purpose
-Defines the functional and non-functional requirements of NightCrew, an overnight multi-agent system that fixes SonarQube issues using Tirion on Omega and reports by email.
+Defines the functional and non-functional requirements of Noctua, an overnight multi-agent system that fixes SonarQube issues using Tirion on Omega and reports by email.
 
 ### 1.2 Scope
-NightCrew reads issues of one target GitHub repository from SonarQube Cloud, fixes eligible issues on separate branches using Tirion, opens pull requests whose SonarQube quality gate passes, and emails a morning report. It never merges code.
+Noctua reads issues of one target GitHub repository from SonarQube Cloud, fixes eligible issues on separate branches using Tirion, opens pull requests whose SonarQube quality gate passes, and emails a morning report. It never merges code.
 
 ### 1.3 Definitions
 | Term | Meaning |
@@ -54,7 +54,7 @@ Node.js >= 22.18; Linux/macOS/Windows with git and Tirion installed; internet ac
 | FR-01 | The system shall fetch unresolved issues for the target project from the SonarQube Cloud API at the start of each cycle. |
 | FR-02 | The system shall filter issues by configured types, severities and optional rule allowlist. |
 | FR-03 | The system shall rank issues with vulnerabilities first, then by severity, then by estimated fix simplicity (single file, single line). |
-| FR-04 | The system shall exclude issues already `DONE`, `SKIPPED` or `FAILED` in the current run, and issues with an open NightCrew PR. |
+| FR-04 | The system shall exclude issues already `DONE`, `SKIPPED` or `FAILED` in the current run, and issues with an open Noctua PR. |
 
 ### 3.2 Fixer
 | ID | Requirement |
@@ -77,7 +77,7 @@ Node.js >= 22.18; Linux/macOS/Windows with git and Tirion installed; internet ac
 | ID | Requirement |
 |---|---|
 | FR-14 | The system shall generate a report at run end (and on fatal abort) summarizing issues picked, fixed, skipped and failed. |
-| FR-15 | The report shall include links to every PR, the SonarQube gate status of NightCrew's own `main`, any process interruption and resume events, and a "What went wrong" section. |
+| FR-15 | The report shall include links to every PR, the SonarQube gate status of Noctua's own `main`, any process interruption and resume events, and a "What went wrong" section. |
 | FR-16 | The system shall send the report by email via SMTP in HTML with a plain-text alternative. |
 | FR-17 | The system shall always save the report to `runs/<runId>/report.html`, even if email sending fails. |
 
@@ -112,7 +112,7 @@ Node.js >= 22.18; Linux/macOS/Windows with git and Tirion installed; internet ac
 | NFR-02 | Reliability | A failure in one work item shall not stop the run; the item is marked failed and the next is processed. |
 | NFR-03 | Safety | No code reaches the base branch without human approval. |
 | NFR-04 | Observability | Every state transition appears in the run log with an ISO-8601 timestamp (IST offset). |
-| NFR-05 | Quality | NightCrew's own repo shall pass its SonarQube quality gate on `main`, with unit-test coverage on new code >= 80%. |
+| NFR-05 | Quality | Noctua's own repo shall pass its SonarQube quality gate on `main`, with unit-test coverage on new code >= 80%. |
 | NFR-06 | Performance | Scout shall complete in < 30 s for up to 500 issues. |
 | NFR-07 | Cost | LLM and Tirion usage is bounded by per-night caps. |
 | NFR-08 | Portability | Runs on Node >= 22.18 on macOS, Linux or Windows. |
@@ -157,4 +157,4 @@ Node.js >= 22.18; Linux/macOS/Windows with git and Tirion installed; internet ac
 2. At least 5 PRs are opened, each with a passing gate.
 3. Killing the process mid-item and restarting resumes with zero duplicated PRs or branches.
 4. The email arrives with correct counts, PR links and a "What went wrong" section.
-5. NightCrew's own SonarQube gate is green on `main`.
+5. Noctua's own SonarQube gate is green on `main`.

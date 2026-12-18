@@ -24,7 +24,7 @@ Critical path: **Day 4 evening: start the 6-hour run.** Everything before it mus
    - `npm i -g @future-agi/omega`, `omega setup`.
    - Verify Node: `node -v` (>= 22.18).
 2. **Create repos (30 min)**
-   - Public `nightcrew` repo (`git init`, push).
+   - Public `noctua` repo (`git init`, push).
    - Choose the target repo: a Spring Boot repo you own with real issues (or fork one).
 3. **SonarQube Cloud (60 min)**
    - Import both repos. Create tokens and GitHub secrets (see `SETUP.md` 6 and 7).
@@ -33,7 +33,7 @@ Critical path: **Day 4 evening: start the 6-hour run.** Everything before it mus
 4. **Study Omega (45 min)**
    - Read cookbook **39**, **41**, **52**. Write 10 lines in `docs/OMEGA-NOTES.md`: how to define agents, handoffs, checkpoint/resume, scheduling. Real API names go here; code must follow them.
 5. **Bootstrap with Tirion (60 min)**
-   - Copy the 5 docs into `nightcrew/docs/`. Open Tirion in the folder and paste the bootstrap prompt from `SETUP.md` step 4. Plan first, then build.
+   - Copy the 5 docs into `noctua/docs/`. Open Tirion in the folder and paste the bootstrap prompt from `SETUP.md` step 4. Plan first, then build.
    - Review and commit: `chore: bootstrap project with Tirion`.
 6. **First Sonar pass (30 min)**
    - Push; wait for analysis; fix issues until the gate is green (even if only scaffold + a couple of tests).
@@ -99,7 +99,7 @@ Morning (3h)
 3. Make the report honest: reasons for every skip/fail, resume events, own-repo gate status.
 
 Afternoon (3h)
-4. Optional "Best tier" boost: also have the Gatekeeper read the SonarQube gate of NightCrew's own `main` and put it in the report.
+4. Optional "Best tier" boost: also have the Gatekeeper read the SonarQube gate of Noctua's own `main` and put it in the report.
 5. Write README (what agents do, how to run, architecture diagram from `ARCHITECTURE.md`).
 6. **Dry run of the whole thing for 30 minutes** with a short duration (`RUN_DURATION_HOURS=0.5`). Check log and email.
 7. Final Sonar check: gate green on `main`.

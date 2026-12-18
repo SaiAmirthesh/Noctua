@@ -1,4 +1,4 @@
-# SETUP: NightCrew
+# SETUP: Noctua
 
 Target time: ~30 minutes. Commands are for macOS/Linux; Windows notes are included where they differ.
 
@@ -8,7 +8,7 @@ Target time: ~30 minutes. Commands are for macOS/Linux; Windows notes are includ
 |---|---|
 | Node.js >= 22.18 | `node -v` |
 | git | `git --version` |
-| GitHub account + a **public** repo for NightCrew | github.com |
+| GitHub account + a **public** repo for Noctua | github.com |
 | SonarQube Cloud account (sign in with GitHub, free for public repos) | sonarcloud.io |
 | Tirion installed | `tirion --version` |
 | An LLM provider key for Omega | whichever you pick in `omega setup` |
@@ -37,9 +37,9 @@ omega setup                 # connect your model provider
 ## 3. Create the project folder and repo
 
 ```bash
-mkdir nightcrew && cd nightcrew
+mkdir noctua && cd noctua
 git init -b main
-gh repo create nightcrew --public --source=. --remote=origin   # or create on github.com and add remote
+gh repo create noctua --public --source=. --remote=origin   # or create on github.com and add remote
 ```
 
 ## 4. Bootstrap with Tirion (this counts as "built with Tirion")
@@ -47,7 +47,7 @@ gh repo create nightcrew --public --source=. --remote=origin   # or create on gi
 Open **Tirion in the empty folder** and paste:
 
 ```text
-Create a new Node.js + TypeScript project called nightcrew for an Omega agent team. Install @future-agi/omega-core, @future-agi/omega-sdk and @future-agi/omega-memory from npm (never install anything from the @omega scope). Use github.com/future-agi/omega as the reference, especially examples/cookbook/39-crash-safe-workflow, examples/cookbook/41-nightly-scheduled-agent and the coding-agent-as-worker recipe (52). Follow docs/ARCHITECTURE.md exactly for folder structure and docs/SRS.md for requirements. Build four agents (Scout, Fixer, Gatekeeper, Reporter): Scout reads SonarQube Cloud issues, Fixer calls `tirion --prompt` in a git worktree of a target repo, Gatekeeper opens a PR and checks the SonarQube quality gate, Reporter emails a morning report with nodemailer. Save progress to disk so a restarted process resumes from its last saved step, and write a timestamped log of every step to a runs/ folder. Add vitest tests with coverage, a README with setup steps and a .env.example. Plan first, then build, and keep the SonarQube checks passing.
+Create a new Node.js + TypeScript project called noctua for an Omega agent team. Install @future-agi/omega-core, @future-agi/omega-sdk and @future-agi/omega-memory from npm (never install anything from the @omega scope). Use github.com/future-agi/omega as the reference, especially examples/cookbook/39-crash-safe-workflow, examples/cookbook/41-nightly-scheduled-agent and the coding-agent-as-worker recipe (52). Follow docs/ARCHITECTURE.md exactly for folder structure and docs/SRS.md for requirements. Build four agents (Scout, Fixer, Gatekeeper, Reporter): Scout reads SonarQube Cloud issues, Fixer calls `tirion --prompt` in a git worktree of a target repo, Gatekeeper opens a PR and checks the SonarQube quality gate, Reporter emails a morning report with nodemailer. Save progress to disk so a restarted process resumes from its last saved step, and write a timestamped log of every step to a runs/ folder. Add vitest tests with coverage, a README with setup steps and a .env.example. Plan first, then build, and keep the SonarQube checks passing.
 ```
 
 Copy the five docs into `docs/` first so Tirion can read them:
@@ -83,14 +83,14 @@ Useful `package.json` scripts:
 
 ## 6. SonarQube Cloud
 
-1. Sonar Cloud: **+ > Analyze new project**, import `nightcrew`. Note the **organization key** and **project key**.
+1. Sonar Cloud: **+ > Analyze new project**, import `noctua`. Note the **organization key** and **project key**.
 2. Generate a token: *My Account > Security > Generate Token*. Save as `SONAR_TOKEN`.
 3. Add the token as a GitHub repo secret: *Settings > Secrets and variables > Actions > New secret* named `SONAR_TOKEN`.
 4. Add `sonar-project.properties`:
 
 ```properties
 sonar.organization=<your-org-key>
-sonar.projectKey=<your-org-key>_nightcrew
+sonar.projectKey=<your-org-key>_noctua
 sonar.sources=src
 sonar.tests=test
 sonar.javascript.lcov.reportPaths=coverage/lcov.info
@@ -127,7 +127,7 @@ If you use CI analysis, turn **off** "Automatic Analysis" in the Sonar project s
 
 6. Push and confirm the quality gate is green on `main`. Fix gate failures now, not on the last day.
 
-## 7. The target repo (the code NightCrew fixes)
+## 7. The target repo (the code Noctua fixes)
 
 Use a separate repo, ideally a Spring Boot project you own with real SonarQube findings.
 
@@ -175,14 +175,14 @@ SONAR_TOKEN=your_sonar_token
 SONAR_ORGANIZATION=your-org-key
 # project whose issues will be FIXED (the target repo's project)
 SONAR_TARGET_PROJECT_KEY=your-org_target-repo
-# NightCrew's own project (shown as a gate status in the report)
-SONAR_SELF_PROJECT_KEY=your-org_nightcrew
+# Noctua's own project (shown as a gate status in the report)
+SONAR_SELF_PROJECT_KEY=your-org_noctua
 
 # ---------- GitHub ----------
 GITHUB_TOKEN=ghp_or_fine_grained_token
 TARGET_REPO=owner/target-repo
 TARGET_BASE_BRANCH=main
-SELF_REPO=owner/nightcrew
+SELF_REPO=owner/noctua
 
 # ---------- Local paths ----------
 WORKSPACE_DIR=./workspace
@@ -202,6 +202,7 @@ RUN_DURATION_HOURS=6.5
 CYCLE_INTERVAL_MINUTES=20
 MAX_FIXES_PER_CYCLE=2
 MAX_FIXES_PER_NIGHT=12
+MAX_CHANGED_FILES=3
 MAX_DIFF_LINES=80
 ISSUE_TYPES=VULNERABILITY,BUG,CODE_SMELL
 MIN_SEVERITY=MINOR
@@ -216,7 +217,7 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=you@example.com
 SMTP_PASS=your_app_password
-MAIL_FROM="NightCrew <you@example.com>"
+MAIL_FROM="Noctua <you@example.com>"
 MAIL_TO=you@example.com
 ```
 
@@ -280,7 +281,7 @@ git push
 
 | Symptom | Fix |
 |---|---|
-| Sonar gate fails on NightCrew `main` | Add tests for new code; check coverage report path in `sonar-project.properties`. |
+| Sonar gate fails on Noctua `main` | Add tests for new code; check coverage report path in `sonar-project.properties`. |
 | Scout returns 0 issues | Wrong `SONAR_TARGET_PROJECT_KEY`/org, or the target has not been analysed yet. |
 | PR gate never arrives | PR analysis not set up on the target repo; check its CI. |
 | Tirion hangs waiting for approval | Use its non-interactive/auto-approve flag (see `tirion --help`). |

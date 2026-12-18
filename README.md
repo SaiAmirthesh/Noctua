@@ -3,7 +3,7 @@
 <p align="center"><em>Minerva's owl takes flight at dusk. So does your tech debt backlog.</em></p>
 
 <p align="center">
-  <a href="https://sonarcloud.io/summary/new_code?id=YOUR_ORG_noctua"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=YOUR_ORG_noctua&metric=alert_status"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=SaiAmirthesh_Noctua"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=SaiAmirthesh_Noctua&metric=alert_status"></a>
   <img alt="Node" src="https://img.shields.io/badge/node-%3E%3D22.18-339933">
   <img alt="Built with Tirion" src="https://img.shields.io/badge/built%20with-Tirion-blue">
   <img alt="Runs on Omega" src="https://img.shields.io/badge/runs%20on-Omega-purple">
@@ -19,7 +19,7 @@ It never merges anything. A human approves every change.
 
 ## Why "Noctua"?
 
-*Noctua* is Latin for "night owl", the bird of Athena/Minerva. Hegel wrote that the owl of Minerva spreads its wings only with the falling of dusk. Noctua does its work when the day's work is over, and it sees in the dark so you can sleep.
+_Noctua_ is Latin for "night owl", the bird of Athena/Minerva. Hegel wrote that the owl of Minerva spreads its wings only with the falling of dusk. Noctua does its work when the day's work is over, and it sees in the dark so you can sleep.
 
 ## What it does
 
@@ -49,10 +49,10 @@ Every cycle through the night:
 
 ## How the two tools fit together
 
-| | Role |
-|---|---|
-| **Tirion** | Writes this project, and at runtime is the coding agent the Fixer calls for every fix. |
-| **Omega** | Runs the four agents, hands work between them and saves progress so restarts resume. |
+|               | Role                                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| **Tirion**    | Writes this project, and at runtime is the coding agent the Fixer calls for every fix.             |
+| **Omega**     | Runs the four agents, hands work between them and saves progress so restarts resume.               |
 | **SonarQube** | Supplies the work (issues) and judges the result (quality gate), and also gates Noctua's own repo. |
 
 Tirion makes sure the code is right, Omega makes sure the work keeps going, and SonarQube decides what gets through.
@@ -80,15 +80,16 @@ Full instructions are in [`docs/SETUP.md`](docs/SETUP.md).
 
 Everything is set through environment variables (see [`.env.example`](.env.example)).
 
-| Variable | Purpose |
-|---|---|
-| `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_TARGET_PROJECT_KEY` | Where issues come from |
-| `GITHUB_TOKEN`, `TARGET_REPO`, `TARGET_BASE_BRANCH` | Repo Noctua fixes and opens PRs against |
-| `RUN_DURATION_HOURS`, `CYCLE_INTERVAL_MINUTES` | How long and how often it works |
-| `MAX_FIXES_PER_CYCLE`, `MAX_FIXES_PER_NIGHT`, `MAX_DIFF_LINES` | Safety caps |
-| `ISSUE_TYPES`, `MIN_SEVERITY`, `RULE_ALLOWLIST` | What counts as "safe to fix" |
-| `SMTP_*`, `MAIL_FROM`, `MAIL_TO` | Morning report email |
-| `DRY_RUN` | Fix locally, push nothing |
+| Variable                                                        | Purpose                                 |
+| --------------------------------------------------------------- | --------------------------------------- |
+| `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_TARGET_PROJECT_KEY` | Where issues come from                  |
+| `GITHUB_TOKEN`, `TARGET_REPO`, `TARGET_BASE_BRANCH`             | Repo Noctua fixes and opens PRs against |
+| `RUN_DURATION_HOURS`, `CYCLE_INTERVAL_MINUTES`                  | How long and how often it works         |
+| `MAX_FIXES_PER_CYCLE`, `MAX_FIXES_PER_NIGHT`, `MAX_DIFF_LINES`  | Safety caps                             |
+| `MAX_CHANGED_FILES`                                            | Maximum files changed by one fix        |
+| `ISSUE_TYPES`, `MIN_SEVERITY`, `RULE_ALLOWLIST`                 | What counts as "safe to fix"            |
+| `SMTP_*`, `MAIL_FROM`, `MAIL_TO`                                | Morning report email                    |
+| `DRY_RUN`                                                       | Fix locally, push nothing               |
 
 ## Pull the plug
 
@@ -108,7 +109,7 @@ The log shows the interruption and the resume, and no duplicate branch or PR is 
 2026-12-21T23:31:44+05:30 [gatekeeper]  issue=AZ91 status=PUSHED branch=noctua/S2259-AZ91
 ```
 
-*(Illustrative. Real logs are in [`runs/`](runs/).)*
+_(Illustrative. Real logs are in [`runs/`](runs/).)_
 
 ## The morning report
 
@@ -142,7 +143,7 @@ docs/              PRD, SRS, architecture, plan, setup
 
 ## Evidence
 
-- Quality gate: [SonarQube Cloud project](https://sonarcloud.io/summary/new_code?id=YOUR_ORG_noctua)
+- Quality gate: [SonarQube Cloud project](https://sonarcloud.io/summary/new_code?id=SaiAmirthesh_Noctua)
 - 6h+ unattended run log: [`runs/`](runs/)
 - Demo video: _add link_
 
@@ -154,7 +155,7 @@ docs/              PRD, SRS, architecture, plan, setup
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE.md).
 
 ## Acknowledgements
 

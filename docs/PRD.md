@@ -1,4 +1,4 @@
-# PRD: NightCrew (Tech Debt Night Crew)
+# PRD: Noctua (Tech Debt Night Crew)
 
 > Hackathon: **Night Shift** (Sonar x Future AGI x WeMakeDevs). Built with **Tirion**, run on **Omega**.
 > Submission deadline: **Wed 23 Dec 2026, 11:59 PM IST**.
@@ -53,7 +53,7 @@ Each feature maps to requirement IDs in `SRS.md`.
 
 Omega is the **runtime for the agent team**: it provides the agents, the handoffs and durable progress.
 
-| Omega concern | How NightCrew uses it |
+| Omega concern | How Noctua uses it |
 |---|---|
 | Agent team | Four agents (Scout, Fixer, Gatekeeper, Reporter) defined with `@future-agi/omega-core` / `omega-sdk`, each with a single role. |
 | Handoffs | Scout hands a prioritized work item to Fixer, Fixer to Gatekeeper, Gatekeeper to Reporter. Handoffs are explicit and logged. |
@@ -74,7 +74,7 @@ Tirion is used in **two** ways, which both matter for the score:
 
 | Use | Detail |
 |---|---|
-| Gate on this repo | NightCrew's own repo is analysed on every push; gate must pass on `main` (with real code and tests, not an empty repo). |
+| Gate on this repo | Noctua's own repo is analysed on every push; gate must pass on `main` (with real code and tests, not an empty repo). |
 | Input to agents | Scout reads issues via the SonarQube Cloud Web API. |
 | Gate for agent output | Gatekeeper reads the PR's quality gate; nothing is surfaced unless it passes. |
 
